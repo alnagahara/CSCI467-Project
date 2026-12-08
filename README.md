@@ -1,8 +1,17 @@
-# Detecting Privacy Risks in Social Media Images
+# Detecting Privacy Risks in Images and Assessing Social Media Policy Compliance
 
 This repository contains the **Stage 1 image-privacy classifiers** (OCR, CLIP, logistic-regression and MLP baselines) and **Stage 2 X/Reddit policy-assessment methods** (rules, structured/caption-only Qwen, automatic context extraction, and an exposure-aware model). It includes the project's annotated policy-evaluation CSVs, the original 20-image OCR transcription annotations, all nine saved MLP hyperparameter-sweep metrics, and saved development policy predictions/errors.
 
-**Evaluation scope:** The committed exposure-aware policy predictions are for a **200-image development set** (600 scenarios, two platform labels per scenario). The 50-image held-out dataset is included as annotations, **not** as completed held-out model predictions or metrics. Do not report a development number as a held-out result.
+## Code and data submission
+
+This repository is the code and data submission for our CSCI 467 final project. It contains implementations for **Stage 1** (OCR, CLIP, logistic regression, MLP) and **Stage 2** (rule-based X/Reddit policy assessment, Qwen3-8B methods, automated-context baseline, exposure-aware policy assessment), along with evaluation scripts, original project-created annotations, and saved experiment summaries.
+
+- **Original dataset:** [VISPR / Visual Privacy Advisor](https://tribhuvanesh.github.io/vpa/). Download the images and original annotations from the dataset provider; the VISPR images are not redistributed here.
+- **Project-created data:** `outputs/policy_eval_v1/`, `outputs/policy_eval_dev160/`, `outputs/policy_eval_dev200/`, `outputs/policy_eval_heldout50/`, and `outputs/ocr_engine_pilot_v1/` contain our saved policy scenarios, reviewed labels, and OCR transcription ground truth.
+- **Experiment outputs:** The original nine MLP hyperparameter JSONs are in `outputs/mlp_sweep/`. Corrected 200-image development predictions and errors are in `outputs/policy_eval_dev200/v2_aligned_no_stage1_fixed/`.
+- **Reproduction:** Commands for setup, Stage 1 classifiers, the nine MLP configurations, Stage 2 policies, the held-out evaluation, and unit tests are below. See [`REPRODUCIBILITY_CHECKLIST.md`](REPRODUCIBILITY_CHECKLIST.md) for limits of the archived outputs.
+
+**Evaluation files versus reported scores:** The public repository snapshot currently includes complete *development* exposure-aware predictions and the 50-image held-out *annotations*. The final held-out exposure-aware predictions/metrics have also been generated separately and are summarized below, but must be uploaded to `outputs/policy_eval_heldout50/v2_aligned_no_stage1/` to make them directly auditable through GitHub. The teammate's final automated-context prediction files likewise need to be added if their results are reported. A documented result is not a substitute for its underlying prediction file.
 
 ## Setup and external data
 
@@ -188,9 +197,9 @@ python tools/plot_policy_recall.py
 
 `policy_errors.csv` contains misclassified development examples for manual failure analysis. The optional `--stage1-csv` flag on either final policy method enables a Stage 1 evidence ablation, provided a matching per-image Stage 1 prediction CSV exists (for example from the Stage 1 pipeline above). If you report that ablation, record the exact input and output directory.
 
-### C. Held-out evaluation (annotations included; results not included)
+### C. Held-out evaluation and final policy results (50 images)
 
-To run an **untuned**, final evaluation on the 50-image held-out set, substitute the held-out input and fresh output directory:
+To rerun the exposure-aware model on the separate, frozen 50-image held-out annotations, use a fresh output directory and the same frozen policy file:
 
 ```bash
 python baseline_scripts/policy_testing/run_exposure_aware_policy.py \
@@ -208,7 +217,27 @@ python baseline_scripts/policy_testing/run_auto_context_policy.py \
   --timeout 300 --retries 2
 ```
 
-No held-out predictions or held-out metrics are committed. Do **not** treat these commands as evidence that those experiments were run or results obtained. Freeze all selections before evaluating held-out labels.
+The original **exposure-aware v2 (no Stage 1)** held-out run reported the following metrics on 150 scenarios per platform:
+
+| Platform | Accuracy | Macro F1 | Scenarios scored |
+|---|---:|---:|---:|
+| X | 0.833 | 0.493 | 150/150 |
+| Reddit | 0.907 | 0.571 | 150/150 |
+
+These values come from the separately archived `policy_eval_heldout50/v2_aligned_no_stage1/metrics.json` and its accompanying prediction CSV. **The current public repo snapshot does not yet contain that output folder.** After uploading it, include `metrics.json`, `policy_predictions.csv`, `run_manifest.json`, and any associated exposure/context predictions; preserve original filenames and run settings.
+
+### D. Automated-context baseline (reported results; different evaluation coverage)
+
+The final report also includes an automated-context baseline using Qwen3-8B without an explicit exposure-assessment step. The following numbers were supplied from its original final-with-retry summary:
+
+| Dataset | Platform | Scored predictions | Accuracy | Macro F1 |
+|---|---|---:|---:|---:|
+| 200-image development | X | 322/600 | 0.252 | 0.223 |
+| 200-image development | Reddit | 436/600 | 0.310 | 0.238 |
+| 50-image held-out | X | 86/150 | 0.163 | 0.145 |
+| 50-image held-out | Reddit | 125/150 | 0.240 | 0.201 |
+
+The exposure-aware model was scored on all 600 development or 150 held-out scenarios per platform, so these baseline scores are **descriptive, not matched-scenario comparisons**. Compute a matched comparison from the original `policy_predictions.csv` files if making stronger comparative claims. The teammate's exact final prediction files, `metrics.json`, and run settings are not present in the current public repository snapshot. Do not confuse these counts with older partial baseline outputs or with results from a capped/modified runner. If the baseline used nondefault settings, document the actual run manifest rather than assuming the illustrative commands above exactly reproduce it.
 
 ## Tests, software environment, and reproducibility limits
 
@@ -221,5 +250,3 @@ python -m pip freeze > local_pip_freeze.txt
 ```
 
 The unit tests are local/static; they do **not** retrain the models or contact Ollama. Preserve `local_pip_freeze.txt` and hardware/model information for the actual evaluation environment; this repository does **not** claim exact tested versions or the original Ollama model digest. `requirements.txt` lists dependencies but is not a pinned lockfile. Privacy annotations should be reviewed before public publication.
-
-**Audit status:** Original OCR ground truth, the original 40-image policy annotations, and all nine hyperparameter JSONs are now included. Remaining historical artifacts are mainly large/generated Stage 1 intermediate files, the original OCR engine CSVs/manifest, preliminary Stage 2 outputs, and any completed 50-image held-out predictions/metrics. They are not silently reconstructed here. See [`REPRODUCIBILITY_CHECKLIST.md`](REPRODUCIBILITY_CHECKLIST.md).
