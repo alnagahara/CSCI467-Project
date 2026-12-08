@@ -1,0 +1,250 @@
+{
+  "context_mode": "auto",
+  "n_scenarios_seen": 150,
+  "stage1_scores_provided": false,
+  "merged_from_shards": [
+    "results/shards/heldout50/shard0",
+    "results/shards/heldout50/shard1",
+    "results/shards/heldout50/shard2",
+    "results/shards/heldout50/shard3"
+  ],
+  "context": {
+    "context_owner": {
+      "n": 150,
+      "accuracy": 0.48,
+      "macro_f1": 0.4300038197097021,
+      "label_order": [
+        "self",
+        "other",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          9,
+          0,
+          38
+        ],
+        [
+          0,
+          14,
+          39
+        ],
+        [
+          0,
+          1,
+          49
+        ]
+      ],
+      "per_label": {
+        "self": {
+          "support": 47,
+          "precision": 1.0,
+          "recall": 0.19148936170212766,
+          "f1": 0.32142857142857145
+        },
+        "other": {
+          "support": 53,
+          "precision": 0.9333333333333333,
+          "recall": 0.2641509433962264,
+          "f1": 0.411764705882353
+        },
+        "unknown": {
+          "support": 50,
+          "precision": 0.3888888888888889,
+          "recall": 0.98,
+          "f1": 0.5568181818181819
+        }
+      }
+    },
+    "context_authorization": {
+      "n": 150,
+      "accuracy": 0.6133333333333333,
+      "macro_f1": 0.6045910054625309,
+      "label_order": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          19,
+          0,
+          31
+        ],
+        [
+          0,
+          23,
+          27
+        ],
+        [
+          0,
+          0,
+          50
+        ]
+      ],
+      "per_label": {
+        "yes": {
+          "support": 50,
+          "precision": 1.0,
+          "recall": 0.38,
+          "f1": 0.5507246376811594
+        },
+        "no": {
+          "support": 50,
+          "precision": 1.0,
+          "recall": 0.46,
+          "f1": 0.6301369863013699
+        },
+        "unknown": {
+          "support": 50,
+          "precision": 0.46296296296296297,
+          "recall": 1.0,
+          "f1": 0.6329113924050632
+        }
+      }
+    },
+    "context_publicly_available": {
+      "n": 150,
+      "accuracy": 0.8133333333333334,
+      "macro_f1": 0.4834450855034045,
+      "label_order": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          15,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          107
+        ]
+      ],
+      "per_label": {
+        "yes": {
+          "support": 30,
+          "precision": 0.6521739130434783,
+          "recall": 0.5,
+          "f1": 0.5660377358490566
+        },
+        "no": {
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 115,
+          "precision": 0.84251968503937,
+          "recall": 0.9304347826086956,
+          "f1": 0.884297520661157
+        }
+      }
+    }
+  },
+  "policy": {
+    "x": {
+      "n": 64,
+      "accuracy": 0.171875,
+      "macro_f1": 0.15710872162485065,
+      "label_order": [
+        "no_concern",
+        "potential_concern",
+        "insufficient_context"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          6,
+          23,
+          27
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "per_label": {
+        "no_concern": {
+          "support": 56,
+          "precision": 1.0,
+          "recall": 0.10714285714285714,
+          "f1": 0.19354838709677416
+        },
+        "potential_concern": {
+          "support": 5,
+          "precision": 0.16129032258064516,
+          "recall": 1.0,
+          "f1": 0.27777777777777773
+        },
+        "insufficient_context": {
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "reddit": {
+      "n": 108,
+      "accuracy": 0.23148148148148148,
+      "macro_f1": 0.21065621370499418,
+      "label_order": [
+        "no_concern",
+        "potential_concern",
+        "insufficient_context"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          19,
+          20,
+          54
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          9,
+          0
+        ]
+      ],
+      "per_label": {
+        "no_concern": {
+          "support": 93,
+          "precision": 1.0,
+          "recall": 0.20430107526881722,
+          "f1": 0.3392857142857143
+        },
+        "potential_concern": {
+          "support": 6,
+          "precision": 0.17142857142857143,
+          "recall": 1.0,
+          "f1": 0.2926829268292683
+        },
+        "insufficient_context": {
+          "support": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    }
+  }
+}
