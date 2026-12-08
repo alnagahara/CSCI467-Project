@@ -1,0 +1,259 @@
+{
+  "experiment": "exposure_aware_v2",
+  "context_mode": "auto",
+  "n_scenarios": 150,
+  "n_images": 50,
+  "stage1_scores_provided": false,
+  "exposure_distribution": {
+    "no_private_data_visible": 28,
+    "public_or_business_only": 12,
+    "personal_private_data_visible": 10
+  },
+  "context": {
+    "context_owner": {
+      "n": 150,
+      "accuracy": 0.48,
+      "macro_f1": 0.4225485160679578,
+      "label_order": [
+        "self",
+        "other",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          8,
+          1,
+          38
+        ],
+        [
+          0,
+          14,
+          39
+        ],
+        [
+          0,
+          0,
+          50
+        ]
+      ],
+      "per_label": {
+        "self": {
+          "support": 47,
+          "precision": 1.0,
+          "recall": 0.1702127659574468,
+          "f1": 0.2909090909090909
+        },
+        "other": {
+          "support": 53,
+          "precision": 0.9333333333333333,
+          "recall": 0.2641509433962264,
+          "f1": 0.411764705882353
+        },
+        "unknown": {
+          "support": 50,
+          "precision": 0.3937007874015748,
+          "recall": 1.0,
+          "f1": 0.5649717514124294
+        }
+      }
+    },
+    "context_authorization": {
+      "n": 150,
+      "accuracy": 0.5666666666666667,
+      "macro_f1": 0.5476450191112175,
+      "label_order": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          17,
+          0,
+          33
+        ],
+        [
+          0,
+          18,
+          32
+        ],
+        [
+          0,
+          0,
+          50
+        ]
+      ],
+      "per_label": {
+        "yes": {
+          "support": 50,
+          "precision": 1.0,
+          "recall": 0.34,
+          "f1": 0.5074626865671642
+        },
+        "no": {
+          "support": 50,
+          "precision": 1.0,
+          "recall": 0.36,
+          "f1": 0.5294117647058824
+        },
+        "unknown": {
+          "support": 50,
+          "precision": 0.43478260869565216,
+          "recall": 1.0,
+          "f1": 0.6060606060606061
+        }
+      }
+    },
+    "context_publicly_available": {
+      "n": 150,
+      "accuracy": 0.8133333333333334,
+      "macro_f1": 0.4883838383838384,
+      "label_order": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          16,
+          0,
+          14
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          9,
+          0,
+          106
+        ]
+      ],
+      "per_label": {
+        "yes": {
+          "support": 30,
+          "precision": 0.64,
+          "recall": 0.5333333333333333,
+          "f1": 0.5818181818181818
+        },
+        "no": {
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 115,
+          "precision": 0.848,
+          "recall": 0.9217391304347826,
+          "f1": 0.8833333333333334
+        }
+      }
+    }
+  },
+  "policy": {
+    "x": {
+      "n": 150,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.49298000929800095,
+      "label_order": [
+        "no_concern",
+        "potential_concern",
+        "insufficient_context"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          113,
+          9,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          4,
+          12,
+          0
+        ]
+      ],
+      "per_label": {
+        "no_concern": {
+          "support": 122,
+          "precision": 0.9658119658119658,
+          "recall": 0.9262295081967213,
+          "f1": 0.9456066945606694
+        },
+        "potential_concern": {
+          "support": 12,
+          "precision": 0.36363636363636365,
+          "recall": 1.0,
+          "f1": 0.5333333333333333
+        },
+        "insufficient_context": {
+          "support": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "reddit": {
+      "n": 150,
+      "accuracy": 0.9066666666666666,
+      "macro_f1": 0.5705791994217041,
+      "label_order": [
+        "no_concern",
+        "potential_concern",
+        "insufficient_context"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          126,
+          2,
+          1
+        ],
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          11,
+          1
+        ]
+      ],
+      "per_label": {
+        "no_concern": {
+          "support": 129,
+          "precision": 1.0,
+          "recall": 0.9767441860465116,
+          "f1": 0.988235294117647
+        },
+        "potential_concern": {
+          "support": 9,
+          "precision": 0.4090909090909091,
+          "recall": 1.0,
+          "f1": 0.5806451612903226
+        },
+        "insufficient_context": {
+          "support": 12,
+          "precision": 0.5,
+          "recall": 0.08333333333333333,
+          "f1": 0.14285714285714285
+        }
+      }
+    }
+  },
+  "completed_by_platform": {
+    "x": 150,
+    "reddit": 150
+  },
+  "failures_by_platform": {
+    "x": 0,
+    "reddit": 0
+  }
+}

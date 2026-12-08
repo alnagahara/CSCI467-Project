@@ -1,0 +1,22 @@
+{
+  "version": "exposure_aware_v2",
+  "script_sha256": "73fc5ec2e6c2382c4d80c87f81276e8f931a7f17823573ca2f73f0080a8521b7",
+  "model": "qwen3:8b",
+  "context_mode": "auto",
+  "platforms": [
+    "x",
+    "reddit"
+  ],
+  "input_file": "/home/anagahara/CSCI467_Project/outputs/policy_eval_heldout50/caption_policy_annotations.csv",
+  "all_input_sha256": "6ab73053db1abccf6d74721f9450af435571fa17a9a624308cf0e0501045693a",
+  "selected_keys_hash": "8feb6de51f8e9fce2ad1",
+  "policy_hash": "501a15250320934b57e0",
+  "stage1_file": null,
+  "stage1_hash": null,
+  "max_output_tokens": 320,
+  "num_ctx": 4096,
+  "clear_negative_gate": false,
+  "exposure_system": "fe31eee9942d578c95ba",
+  "policy_system": "5d93383923507e014ebe",
+  "context_system": "14ee3424c645f776f2da"
+}
