@@ -1,0 +1,258 @@
+{
+  "context_mode": "auto",
+  "n_scenarios_seen": 600,
+  "stage1_scores_provided": false,
+  "merged_from_shards": [
+    "results/shards/dev200/shard0",
+    "results/shards/dev200/shard1",
+    "results/shards/dev200/shard10",
+    "results/shards/dev200/shard11",
+    "results/shards/dev200/shard2",
+    "results/shards/dev200/shard3",
+    "results/shards/dev200/shard4",
+    "results/shards/dev200/shard5",
+    "results/shards/dev200/shard6",
+    "results/shards/dev200/shard7",
+    "results/shards/dev200/shard8",
+    "results/shards/dev200/shard9"
+  ],
+  "context": {
+    "context_owner": {
+      "n": 600,
+      "accuracy": 0.6016666666666667,
+      "macro_f1": 0.572659334461365,
+      "label_order": [
+        "self",
+        "other",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          50,
+          26,
+          96
+        ],
+        [
+          2,
+          121,
+          105
+        ],
+        [
+          0,
+          10,
+          190
+        ]
+      ],
+      "per_label": {
+        "self": {
+          "support": 172,
+          "precision": 0.9615384615384616,
+          "recall": 0.29069767441860467,
+          "f1": 0.44642857142857145
+        },
+        "other": {
+          "support": 228,
+          "precision": 0.7707006369426752,
+          "recall": 0.5307017543859649,
+          "f1": 0.6285714285714286
+        },
+        "unknown": {
+          "support": 200,
+          "precision": 0.4859335038363171,
+          "recall": 0.95,
+          "f1": 0.6429780033840947
+        }
+      }
+    },
+    "context_authorization": {
+      "n": 600,
+      "accuracy": 0.75,
+      "macro_f1": 0.7460445061083876,
+      "label_order": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          91,
+          0,
+          109
+        ],
+        [
+          0,
+          160,
+          40
+        ],
+        [
+          0,
+          1,
+          199
+        ]
+      ],
+      "per_label": {
+        "yes": {
+          "support": 200,
+          "precision": 1.0,
+          "recall": 0.455,
+          "f1": 0.6254295532646048
+        },
+        "no": {
+          "support": 200,
+          "precision": 0.9937888198757764,
+          "recall": 0.8,
+          "f1": 0.886426592797784
+        },
+        "unknown": {
+          "support": 200,
+          "precision": 0.5718390804597702,
+          "recall": 0.995,
+          "f1": 0.7262773722627738
+        }
+      }
+    },
+    "context_publicly_available": {
+      "n": 600,
+      "accuracy": 0.6216666666666667,
+      "macro_f1": 0.39142250704667525,
+      "label_order": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          64,
+          0,
+          118
+        ],
+        [
+          0,
+          0,
+          66
+        ],
+        [
+          43,
+          0,
+          309
+        ]
+      ],
+      "per_label": {
+        "yes": {
+          "support": 182,
+          "precision": 0.5981308411214953,
+          "recall": 0.3516483516483517,
+          "f1": 0.44290657439446374
+        },
+        "no": {
+          "support": 66,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 352,
+          "precision": 0.6267748478701826,
+          "recall": 0.8778409090909091,
+          "f1": 0.7313609467455621
+        }
+      }
+    }
+  },
+  "policy": {
+    "x": {
+      "n": 322,
+      "accuracy": 0.2515527950310559,
+      "macro_f1": 0.22284782691341162,
+      "label_order": [
+        "no_concern",
+        "potential_concern",
+        "insufficient_context"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          55,
+          95,
+          128
+        ],
+        [
+          0,
+          13,
+          0
+        ],
+        [
+          0,
+          18,
+          13
+        ]
+      ],
+      "per_label": {
+        "no_concern": {
+          "support": 278,
+          "precision": 1.0,
+          "recall": 0.19784172661870503,
+          "f1": 0.33033033033033027
+        },
+        "potential_concern": {
+          "support": 13,
+          "precision": 0.10317460317460317,
+          "recall": 1.0,
+          "f1": 0.1870503597122302
+        },
+        "insufficient_context": {
+          "support": 31,
+          "precision": 0.09219858156028368,
+          "recall": 0.41935483870967744,
+          "f1": 0.1511627906976744
+        }
+      }
+    },
+    "reddit": {
+      "n": 436,
+      "accuracy": 0.30963302752293576,
+      "macro_f1": 0.23802525993850168,
+      "label_order": [
+        "no_concern",
+        "potential_concern",
+        "insufficient_context"
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          109,
+          136,
+          143
+        ],
+        [
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          22,
+          9
+        ]
+      ],
+      "per_label": {
+        "no_concern": {
+          "support": 388,
+          "precision": 1.0,
+          "recall": 0.2809278350515464,
+          "f1": 0.43863179074446684
+        },
+        "potential_concern": {
+          "support": 17,
+          "precision": 0.09714285714285714,
+          "recall": 1.0,
+          "f1": 0.17708333333333331
+        },
+        "insufficient_context": {
+          "support": 31,
+          "precision": 0.05921052631578947,
+          "recall": 0.2903225806451613,
+          "f1": 0.0983606557377049
+        }
+      }
+    }
+  }
+}
