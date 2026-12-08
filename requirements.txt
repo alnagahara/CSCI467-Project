@@ -1,0 +1,10 @@
+numpy
+scipy
+scikit-learn
+joblib
+torch
+transformers
+Pillow
+easyocr
+tqdm
+matplotlib

@@ -1,0 +1,82 @@
+{
+  "method": "multimodal",
+  "note": "Selected best epoch by validation AP and F1 thresholds by validation F1. These are development results, not independent test estimates.",
+  "features": 2569,
+  "epochs_requested": 20,
+  "best_epoch_by_val_ap": 6,
+  "hidden": 256,
+  "dropout": 0.25,
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "seed": 467,
+  "validation_macro_f1": 0.6312419914689249,
+  "validation_macro_ap": 0.6118873066308216,
+  "per_category": [
+    {
+      "category": "location",
+      "threshold": 0.6001789569854736,
+      "validation_all": {
+        "count": 4167,
+        "positive": 406,
+        "precision": 0.38788659793814434,
+        "recall": 0.7413793103448276,
+        "f1": 0.5093062605752962,
+        "average_precision": 0.49966370206814936,
+        "confusion_matrix_0_1": [
+          [
+            3286,
+            475
+          ],
+          [
+            105,
+            301
+          ]
+        ]
+      }
+    },
+    {
+      "category": "contact",
+      "threshold": 0.5183575749397278,
+      "validation_all": {
+        "count": 4167,
+        "positive": 66,
+        "precision": 0.3445378151260504,
+        "recall": 0.6212121212121212,
+        "f1": 0.44324324324324327,
+        "average_precision": 0.35366023703408694,
+        "confusion_matrix_0_1": [
+          [
+            4023,
+            78
+          ],
+          [
+            25,
+            41
+          ]
+        ]
+      }
+    },
+    {
+      "category": "identity_document",
+      "threshold": 0.9333938956260681,
+      "validation_all": {
+        "count": 4167,
+        "positive": 68,
+        "precision": 0.9411764705882353,
+        "recall": 0.9411764705882353,
+        "f1": 0.9411764705882353,
+        "average_precision": 0.9823379807902284,
+        "confusion_matrix_0_1": [
+          [
+            4095,
+            4
+          ],
+          [
+            4,
+            64
+          ]
+        ]
+      }
+    }
+  ]
+}
